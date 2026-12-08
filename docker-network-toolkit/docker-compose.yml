@@ -1,0 +1,82 @@
+
+services:
+  database:
+    image: mysql:8.0
+    container_name: footoria-db
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: footoria
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+    networks:
+      - footoria-network
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysqladmin ping -h 127.0.0.1 -uroot -p"$${MYSQL_ROOT_PASSWORD}" --silent
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  database-init:
+    build:
+      context: ./database-init
+
+    container_name: footoria-init
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+
+    volumes:
+      - ./Footoria_P_BD_141/03_Scripts_SQL:/docker-entrypoint-initdb.d:ro
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    networks:
+      - footoria-network
+
+    restart: "no"
+
+  web:
+    build:
+      context: ./Footoria_P_BD_141/Footoria_SQL_Web_Only
+
+    container_name: footoria-web
+
+    environment:
+      PORT: "8080"
+      DATABASE_URL: "mysql+pymysql://root:${MYSQL_ROOT_PASSWORD}@database:3306/footoria"
+
+    ports:
+      - "8080:8080"
+
+    depends_on:
+      database:
+        condition: service_healthy
+      database-init:
+        condition: service_completed_successfully
+
+    networks:
+      - footoria-network
+
+    restart: unless-stopped
+
+volumes:
+  mysql-data:
+
+networks:
+  footoria-network:
+    driver: bridge
+

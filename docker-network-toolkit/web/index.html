@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Network Toolkit</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0f172a;
+            color: #f1f5f9;
+            font-family: Arial, sans-serif;
+            padding: 35px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #60a5fa;
+        }
+
+        header p {
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        .status {
+            background: #064e3b;
+            color: #4ade80;
+            padding: 10px 18px;
+            border-radius: 20px;
+        }
+
+        h2 {
+            margin: 25px 0 15px;
+            font-size: 19px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        .online {
+            color: #4ade80 !important;
+        }
+
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tool {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 15px 22px;
+            border-radius: 8px;
+            color: #60a5fa;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 45px;
+            color: #64748b;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>Docker Network Toolkit</h1>
+            <p>Tableau de bord de diagnostic réseau</p>
+        </div>
+
+        <div class="status">● Environnement actif</div>
+    </header>
+
+    <h2>Infrastructure Docker</h2>
+
+    <section class="grid">
+
+        <div class="card">
+            <h3>Terminal réseau</h3>
+            <p>Conteneur : network-toolkit</p>
+            <p class="online">● En cours d'exécution</p>
+        </div>
+
+        <div class="card">
+            <h3>Serveur Web</h3>
+            <p>Service : Nginx</p>
+            <p class="online">● En cours d'exécution</p>
+            <p>Port : 8080</p>
+        </div>
+
+        <div class="card">
+            <h3>Base de données</h3>
+            <p>Service : MariaDB</p>
+            <p class="online">● En cours d'exécution</p>
+            <p>Port interne : 3306</p>
+        </div>
+
+        <div class="card">
+            <h3>Réseau Docker</h3>
+            <p>Nom : toolkit-network</p>
+            <p class="online">● Connecté</p>
+            <p>Driver : Bridge</p>
+        </div>
+
+    </section>
+
+    <h2>Outils de diagnostic disponibles</h2>
+
+    <section class="tools">
+        <div class="tool">PING</div>
+        <div class="tool">DNS LOOKUP</div>
+        <div class="tool">CURL</div>
+        <div class="tool">TRACEROUTE</div>
+        <div class="tool">NETCAT</div>
+        <div class="tool">IP ROUTE</div>
+    </section>
+
+    <footer>
+        Docker Network Toolkit - Projet informatique ETML
+    </footer>
+
+</body>
+</html>
